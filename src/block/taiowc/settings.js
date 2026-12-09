@@ -62,10 +62,8 @@ const InsSettings = ({
 
     const getView = useSelect((select) => {
 		// Device type selectors for different editors
-		const siteEditorDeviceType = select('core/edit-site')?.getPreviewDeviceType?.(); // For Site Editor
-		const blockEditorDeviceType = select('core/editor')?.getDeviceType?.(); // For Block/Post Editor
-		// Fallback to your custom getView if neither device type is available
-		return siteEditorDeviceType || blockEditorDeviceType;
+		// 'core/editor' covers post + site editor since WP 6.5; edit-site selector is a deprecated fallback.
+		return select('core/editor')?.getDeviceType?.() || select('core/edit-site')?.getPreviewDeviceType?.();
 	}, []);
 //padding
 const getPaddingType = () => {

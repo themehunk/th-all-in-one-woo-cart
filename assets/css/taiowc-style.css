@@ -411,7 +411,7 @@ width:100%;
 .taiowc-cart-model-body .quantity{
 display: flex;
 }
-.quantity .amount{
+.taiowc-cart-model .quantity .amount{
 flex-grow: 2;
 text-align: end;
 }
@@ -419,7 +419,7 @@ text-align: end;
     max-height: 372px;
 }*/
 
-.quantity span.quantity-text{
+.taiowc-cart-model .quantity span.quantity-text{
     font-size:0.68rem;
     margin-right:0.5rem;
     display: none;
@@ -1161,7 +1161,7 @@ font-size: 0.79rem;
 margin-bottom: 1rem;
 }
 
-#shipping_method{
+.taiowc-cart-model #shipping_method{
 margin:0;
 padding:0;
 list-style: none;
@@ -1219,7 +1219,7 @@ margin-bottom:0.7rem;
 color:#fff!important;
 }
 
-.shipping-calculator-button{
+.taiowc-cart-model .shipping-calculator-button{
 text-decoration:none;
 margin-top: 10px;
 display: block;
@@ -1486,11 +1486,11 @@ display:none;
     text-decoration: underline;
     margin-left: 5px;
 }
-.paypal-button{
+.taiowc-cart-model .paypal-button{
 border-radius:0!important;
 margin: 0.25rem!important;
 }
-.wcppec-cart-widget-spb{
+.taiowc-cart-model .wcppec-cart-widget-spb{
 display:block!important;
 }
 
@@ -1502,7 +1502,7 @@ display:block!important;
     margin-top: 0.5rem;
     float: none;
 }
- .star-rating {
+.taiowc-cart-model .star-rating {
        overflow: hidden;
     position: relative;
     height: 1em;
@@ -1512,7 +1512,7 @@ display:block!important;
     font-family: star;
     margin-bottom: 0.7rem;
 }
-.star-rating span {
+.taiowc-cart-model .star-rating span {
     overflow: hidden;
     float: left;
     top: 0;

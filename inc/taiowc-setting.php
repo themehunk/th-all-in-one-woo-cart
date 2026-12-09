@@ -148,7 +148,7 @@ if ( ! class_exists( 'Taiowc_Set' ) ):
 					// do_action('taiowc_cart_track'); 
 				?>
 				<div class="th-woo-analtics-wrapper">
-				<img src="<?php echo esc_url( TAIOWC_PLUGIN_URI . '/images/woo-analytics.png' ); ?>">
+				<img src="<?php echo esc_url( TAIOWC_PLUGIN_URI . 'images/woo-analytics.png' ); ?>" alt="<?php esc_attr_e( 'Cart Analytics (Pro)', 'th-all-in-one-woo-cart' ); ?>">
 				</div>
 			</div>
 
@@ -1067,7 +1067,7 @@ private function is_locked_field( $field_id ) {
 		        wp_die( 'Nonce missing', 403 );
 		    }
 
-		    if ( ! wp_verify_nonce($_REQUEST['delete_wpnonce'], 'delete_nonce') ) {
+		    if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['delete_wpnonce'] ) ), 'delete_nonce' ) ) {
 		        wp_die( 'Invalid nonce', 403 );
 		    }
 
@@ -1142,19 +1142,19 @@ private function is_locked_field( $field_id ) {
 
 			    if (isset($_GET['page']) && sanitize_text_field( wp_unslash( $_GET['page'] ) ) == 'taiowc') {
 
-				wp_enqueue_style( 'taiowc-admin', TAIOWC_PLUGIN_URI. '/assets/css/taiowc-admin.css', array(), TAIOWC_VERSION );
+				wp_enqueue_style( 'taiowc-admin', TAIOWC_PLUGIN_URI . 'assets/css/taiowc-admin.css', array(), TAIOWC_VERSION );
 
-				wp_enqueue_style( 'taiowc-pickr-nano-css', TAIOWC_PLUGIN_URI. '/assets/css/nano.min.css', array(), TAIOWC_VERSION );
+				wp_enqueue_style( 'taiowc-pickr-nano-css', TAIOWC_PLUGIN_URI . 'assets/css/nano.min.css', array(), TAIOWC_VERSION );
 
 				//SCRIPT
 
-				wp_enqueue_script( 'tapsp-selectize-script', TAIOWC_PLUGIN_URI. '/assets/js/selectize.min.js', array('jquery'),true);
+				wp_enqueue_script( 'tapsp-selectize-script', TAIOWC_PLUGIN_URI . 'assets/js/selectize.min.js', array('jquery'), TAIOWC_VERSION, true);
 
-				wp_enqueue_style( 'tapsp-selectize-css', TAIOWC_PLUGIN_URI. '/assets/css/selectize.min.css', array(), TAIOWC_VERSION );
+				wp_enqueue_style( 'tapsp-selectize-css', TAIOWC_PLUGIN_URI . 'assets/css/selectize.min.css', array(), TAIOWC_VERSION );
 
-				wp_enqueue_script( 'taiowc-pickr-script', TAIOWC_PLUGIN_URI. '/assets/js/pickr.min.js', array('jquery'),TAIOWC_VERSION, true);
+				wp_enqueue_script( 'taiowc-pickr-script', TAIOWC_PLUGIN_URI . 'assets/js/pickr.min.js', array('jquery'),TAIOWC_VERSION, true);
 
-				wp_enqueue_script( 'taiowc-setting-script', TAIOWC_PLUGIN_URI. '/assets/js/taiowc-setting.js', array('jquery'),'1.1.2', true);
+				wp_enqueue_script( 'taiowc-setting-script', TAIOWC_PLUGIN_URI . 'assets/js/taiowc-setting.js', array('jquery'), TAIOWC_VERSION, true);
 
 				wp_enqueue_media();
 

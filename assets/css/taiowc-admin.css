@@ -1,7 +1,7 @@
 :root {
   --taiowc-highlight-color: #4F46E5;
-  --text-color-light: #94a3b8;
-  --text-color-dark: #111;
+  --text-color-light: #64748b;
+  --text-color-dark: #334155;
   --border-color: #f1f5f9;
   --underline-border-color: rgba(255, 255, 255, 0.3);
   --body-background: #f8fafc;
@@ -33,7 +33,7 @@ table{
     letter-spacing: 0.15em;
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 12px;
     border-right: 1pX solid rgb(255 255 255 / 0.1);
 }
@@ -42,8 +42,8 @@ table{
 }
 .wp-list-table  td{
     padding: 1rem 2rem;
-    color: #111;
-    font-weight: 700;
+    color: #334155;
+    font-weight: 600;
 }
 thead tr{
     background-color: #4F46E5;
@@ -63,7 +63,7 @@ thead tr th:last-child{
 }
 tbody .units{
     background-color: rgb(248 250 252 / 1);
-    font-weight: 700;
+    font-weight: 600;
     border-radius: 0.75rem;
     padding-top: 0.375rem;
     padding-bottom: 0.375rem;
@@ -85,7 +85,7 @@ tbody .th-image{
 }
 .taiowc-setting-nav-tab.nav-tab-active span.dashicons
 {
-    color: #007eff;
+    color: var(--taiowc-highlight-color);
 }
 .taiowc-setting-nav-tab span.dashicons{
     padding-right: 6px;
@@ -93,10 +93,10 @@ tbody .th-image{
     color: #aab2cb;
 }
 #taiowc .top-wrap h1{
-color: #111 !important;
+color: #334155 !important;
     font-size: .9rem;
     line-height: 1.8;
-    font-weight: bold;
+    font-weight: 600;
     letter-spacing: 1px;
     margin: 0;
     padding: 0;
@@ -175,12 +175,12 @@ padding: 0.54rem 0.7rem;
 }
 
 .taiowc-wrap-doc a:not(.x-gropup):hover, .taiowc-setting-form #submit.button-primary:hover{
-background: #575555;
+background: #4338ca;
 }
 
 .taiowc-button-wrapper .reset:hover{
     border-color: #e2e8f0;
-    color: #111;
+    color: #334155;
     background-color: #fff;
 
 }
@@ -236,15 +236,15 @@ border-color: var(--taiowc-highlight-color)!important;
   -moz-appearance: none;
 
   /* Arrow */
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 18px;
 
-  background-color: #eff6ff80;
-  color: #1e3a8a;
+  background-color: #eef2ff80;
+  color: #3730a3;
 
-  border: 1px solid #dbeafe;
+  border: 1px solid #e0e7ff;
   border-radius: 1rem;
 
   padding: 12px 44px 12px 16px;
@@ -252,7 +252,7 @@ font-size: 0.875rem;
 line-height: 1.25rem;
 
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
 }
 .thwc-plugin-common-wrap .taiowc-settings-field-content select:focus {
   box-shadow: 0 0 0 0px #FFF, 0 0 0 calc(2px + 0px) #4F46E5, 0 0 #0000;
@@ -265,7 +265,7 @@ line-height: 1.25rem;
 .taiowc-setting-tab input[type=text],.taiowc-setting-tab input[type=number].small-text{
 border-color:#f5f5f5;
 box-shadow: 0 0 0 1px #f5f5f5;
-background:#eff6ff80;
+background:#eef2ff80;
 border-radius: 1rem;
 height: 2.4rem;
 max-width: 25rem;
@@ -281,7 +281,7 @@ min-height: 5rem;
     padding: 0.375rem;
     background: #f9fafb;
     border-radius: 0.5rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 .top-wrap{
 position:relative;
@@ -344,7 +344,7 @@ font-size:1rem;
 }
 .taiowc-setting-form #submit.button-primary{
 width:150px;
-background: #3070ff!important;
+background: var(--taiowc-highlight-color)!important;
 color: #FFF!important;
 border-radius: 4px;
 }
@@ -376,7 +376,7 @@ display: table-row;
 
 .taiowc-setting-tab .heading{
     padding-bottom: 0;
-    font-weight: 700;
+    font-weight: 600;
     margin: 0 0 .9rem 0;
     letter-spacing: 0.04em;
     color: #666666;
@@ -389,8 +389,8 @@ display: table-row;
 #taiowc_hide_cart .heading{
     font-size: 0.875rem;
     line-height: 1.25rem;
-    font-weight: 700;
-    color: #1e293b;
+    font-weight: 600;
+    color: #334155;
     background: #f8fafc80;
     margin: -1.25rem;
     margin-bottom: 12px;
@@ -433,7 +433,7 @@ line-height:24px;
     display: inline-flex;
     border-radius: 4px;
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: auto;
     box-shadow: none;
 }
@@ -490,7 +490,7 @@ tr#taiowc-how-to-integrate-wrapper th, tr#taiowc-how-to-integrate-analytics-wrap
     border-radius: 4px;
     box-shadow: 0 4px 6px rgb(50 50 93 / 11%), 0 1px 3px rgb(0 0 0 / 8%);
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 600;
 }
 .explore-google-analytics:hover{
 color:#fff;
@@ -675,7 +675,7 @@ background: #d14b35;
     font-size: 1.125rem;
     line-height: 1.75rem;
     letter-spacing: -0.025em;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .th-cart-track-wrap table{
@@ -733,7 +733,7 @@ table.taiowc-user-product .th-product-title{
         opacity:0.6;
         }
         .th-view .dashicons{
-        color:#0041ef;
+        color:var(--taiowc-highlight-color);
         }
         .th-delete .dashicons{
         color: rgb(248 113 113 / 1);
@@ -765,11 +765,11 @@ table.taiowc-user-product .th-product-title{
         display: inline-flex;
         font-size: 15px;
         align-items: center;
-        color:#0041ef;
+        color:var(--taiowc-highlight-color);
         }
         
         button.user-back{
-        color:#0041ef;
+        color:var(--taiowc-highlight-color);
         opacity:0.7;
         display: flex;
     align-items: center;
@@ -783,10 +783,10 @@ table.taiowc-user-product .th-product-title{
             display: flex;
             justify-content: end;
             margin: 1rem auto;
-           color:#0041ef;
+           color:var(--taiowc-highlight-color);
         }
         .th-pagination button.active{
-        color:#0041ef;
+        color:var(--taiowc-highlight-color);
         }
         
         .th-pagination span {
@@ -1017,7 +1017,7 @@ display: flex;
     color: var(--taiowc-highlight-color);
     outline: 0;
     border-color: var(--border-color);
-    background: #eff6ff;
+    background: #eef2ff;
     box-shadow: none;
 }
 #taiowc .taiowc-setting-nav-tab:hover{
@@ -1041,7 +1041,7 @@ display: flex;
 
 .thwc-plugin-common-wrap .tabheading {
     letter-spacing: 0.01rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 
@@ -1124,9 +1124,9 @@ display: flex;
 .step-number {
   width: 36px;
   height: 36px;
-  background: #eaf2ff;
+  background: #eef2ff;
   color: var(--taiowc-highlight-color);
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1149,7 +1149,7 @@ display: flex;
   font-size: 11px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .badge.pro {
@@ -1206,7 +1206,7 @@ display: flex;
   background: #1e293b;
   color: rgb(148 163 184 / 1);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 9px;
   border-radius: 6px;
   position: absolute;
@@ -1225,7 +1225,7 @@ display: flex;
   gap: 20px;
   color: rgb(148 163 184 / 1);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -1250,8 +1250,8 @@ display: flex;
 }
 
 .hook-icon {
-  font-weight: 700;
-  color: #2563eb;
+  font-weight: 600;
+  color: var(--taiowc-highlight-color);
   font-size: 18px;
   line-height: 1;
 }
@@ -1301,15 +1301,15 @@ display: flex;
 color → shadow color
 */
 .radio-image [type=radio]:checked + img {
-  box-shadow: 0 4px 5px #eff6ff;
+  box-shadow: 0 4px 5px #eef2ff;
   outline-color: transparent!important;
   outline-offset: 2px;
-  background: #eff6ff;
+  background: #eef2ff;
   border: 2px solid var(--taiowc-highlight-color);
 }
 /* #taiowc-cart-icon-wrapper .radio-image [type=radio]:checked + img,
  #taiowc-cart_style-wrapper .radio-image [type=radio]:checked + img {
-    outline: 2px solid #d0dffc;
+    outline: 2px solid #c7d2fe;
     border-radius: 4px;
 }*/
 input[type="number"],
@@ -1376,7 +1376,7 @@ input[type="text"]{
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 700;
+    font-weight: 600;
     color: #111827;
 }
 
@@ -1431,7 +1431,7 @@ input[type="text"]{
     display: flex;
     text-decoration: none;
     outline: 0;
-    color: #111;
+    color: #334155;
 }
 .taiowc-content:focus{
     outline: 0;
@@ -1445,7 +1445,7 @@ input[type="text"]{
     align-items: center;
     justify-content: center;
     gap: 5px;
-    font-weight: 700;
+    font-weight: 600;
 }
 .taiowc-wrap .cart-count-item{
 position: absolute;
@@ -1644,7 +1644,7 @@ position: absolute;
 #taiowc_cart .taiowc-form-table .taiowc-settings-label,
 #taiowc_hide_cart .taiowc-form-table .taiowc-settings-label {
     font-weight: 500;
-    color: #111;
+    color: #334155;
     padding-top: 5px;
     font-size: 0.9rem;
     line-height: 1rem;
@@ -1655,7 +1655,7 @@ display: flex;
 
 /*.form-table[data-layout="form-table"] 
 .taiowc-settings-label {
-  font-weight: 600;
+  font-weight: 500;
   color: #1d2327;
   padding-top: 6px;
 }*/
@@ -1717,7 +1717,7 @@ display: flex;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 18px;
     color: #0b1c2d;
 }
@@ -1771,7 +1771,7 @@ display: flex;
 
 .cart-panel-preview .item-info h4 {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     margin-bottom: 4px;
     margin-bottom: 0;
     color: #0b1c2d;
@@ -1820,13 +1820,13 @@ display: flex;
     background: #FFF;
 }
 .cart-panel-preview .price {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 14px;
     color: inherit;
 }
 
 .cart-panel-preview .summary {
-    color: #111;
+    color: #334155;
     padding: 20px 29px;
     margin-top: auto;
     box-shadow: 0 0 #0000, 0 0 #0000, 0 -10px 40px -15px rgba(0, 0, 0, 0.1);
@@ -1839,7 +1839,7 @@ display: flex;
     letter-spacing: 1px;
     color: #8b95a5;
     margin-bottom: 10px;
-    font-weight: 600;
+    font-weight: 500;
     margin-left: -20px;
     margin-right: -20px;
     padding: 0 20px;
@@ -1857,7 +1857,7 @@ display: flex;
 }
 
 .cart-panel-preview .row.total {
-    font-weight: 700;
+    font-weight: 600;
     margin-top: 10px;
     color: inherit;
 }
@@ -1873,7 +1873,7 @@ display: flex;
     border: none;
     border-radius: 14px;
     padding: 14px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     font-size: 14px;
 }
@@ -1915,8 +1915,8 @@ display: flex;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 700;
-    color: #1e293b;
+    font-weight: 600;
+    color: #334155;
 }
 
 .logo-icon {
@@ -1935,16 +1935,16 @@ display: flex;
 /* FLASH SALE */
 .flash h2 {
     font-size: 20px;
-    font-weight: 700;
-    color: #0f172a;
+    font-weight: 600;
+    color: #334155;
     margin-bottom: 6px;
 }
 
 .flash p {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 1px;
-    color: #94a3b8;
+    color: #64748b;
     margin-bottom: 20px;
 }
 
@@ -1983,11 +1983,11 @@ display: flex;
     height: 34px;
     border-radius: 50%;
     border: none;
-    background: #2563eb;
+    background: var(--taiowc-highlight-color);
     color: #fff;
     font-size: 20px;
-    font-weight: 600;
-    box-shadow: 0 6px 14px rgba(37,99,235,0.35);
+    font-weight: 500;
+    box-shadow: 0 6px 14px rgba(79,70,229,0.35);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2088,7 +2088,7 @@ display: flex;
 /* focus */
 .th-toggle input[type="checkbox"]:focus-visible + * {}
 .th-toggle:has(input[type="checkbox"]:focus-visible)::before {
-    box-shadow: 0 0 0 3px rgba(37,99,235,0.35);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.35);
 }
 
 /* disabled */
@@ -2216,7 +2216,7 @@ display: flex;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 150ms;
     padding: 1rem 2rem;
-    font-weight: 700;
+    font-weight: 600;
     font-size: .99rem;
 
 }
@@ -2383,7 +2383,7 @@ display: flex;
 
 .th-toggle-label {
   font-size: 9px;
-    font-weight: 700;
+    font-weight: 600;
     opacity: 0.7;
     letter-spacing: .099rem;
 }
@@ -2433,14 +2433,14 @@ display: flex;
 .th-stat-icon svg{
     margin-right: 0!important;
 }
-.th-stat-icon.blue { background: #e0ecff; }
+.th-stat-icon.blue { background: #e0e7ff; }
 .th-stat-icon.green { background: #e6f9f0; }
 .th-stat-icon.yellow { background: #fff4e5; }
 .th-stat-icon.purple { background: #ede9fe; }
 
 .th-stat-value {
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 4px;
 }
 
@@ -2468,7 +2468,7 @@ display: flex;
 .taiowc-upload-preview {
   width: 80px;
   height: 80px;
-  border: 2px dashed #dbeafe;
+  border: 2px dashed #e0e7ff;
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -2486,7 +2486,7 @@ display: flex;
   position: absolute;
   bottom: 6px;
   font-size: 10px;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 /* Upload area */
@@ -2502,7 +2502,7 @@ display: flex;
 }
 
 .taiowc-upload-drop:hover {
-  background: #f1f5ff;
+  background: #eef2ff;
 }
 
 .taiowc-upload-icon {
@@ -2570,7 +2570,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 .th-export-left p {
   margin: 0;
   font-size: 13px;
-  color: #94a3b8;
+  color: #64748b;
   max-width: 460px;
 }
 
@@ -2586,7 +2586,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
   padding: 10px 16px;
   border-radius: 12px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -2610,7 +2610,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 }
 .setting-preview-wrap[data-tab="taiowc_general"] .card-product-title {
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     color: #222;
     margin: 0 0 2px;
     white-space: nowrap;
@@ -3047,11 +3047,11 @@ background: linear-gradient(135deg, #020617, #444444ad);
     border-radius: 9px;  
 }
 .taiowc-collapse-sidebar:hover span{
-    color: #111;
+    color: #334155;
 }
 
 .wp-core-ui .taiowc-button-wrapper .button-primary:disabled{
-    background: #7DA6FF!important;
+    background: #a5b4fc!important;
 }
 
 
@@ -3062,7 +3062,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
     display: inline-block;
     padding: 10px 24px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: #ffffff !important;
     text-decoration: none !important;
     border-radius: 1.25rem;
@@ -3134,7 +3134,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
     background: #FFF;
 }
 .th-help-wrap .bold-heading {
-    color: #111;
+    color: #334155;
     font-size: 14px;
     font-weight: 500;
 }
@@ -3216,8 +3216,8 @@ background: linear-gradient(135deg, #020617, #444444ad);
     cursor: pointer;
     font-size: 12px;
     transition: all 0.25s ease;
-    color: #111;
-    font-weight: 600;
+    color: #334155;
+    font-weight: 500;
     text-transform: uppercase;
 }
 
@@ -3247,9 +3247,9 @@ background: linear-gradient(135deg, #020617, #444444ad);
 .taiowc-cart-model .taiowc-shptgl-cont > p,
 .taiowc-cart-model .taiowc-shptgl-cont strong {
     ont-size: 12px;
-    color: #111;
+    color: #334155;
     letter-spacing: 0;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 /* Change address link */
@@ -3324,7 +3324,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 
 .taiowc-free-success{
     color:#2e7d32;
-    font-weight:600;
+    font-weight:500;
 }
 
 .taiowc-free-success-wrap{
@@ -3337,7 +3337,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 
 .taiowc-free-success{
     color:#2e7d32;
-    font-weight:700;
+    font-weight:600;
     position:relative;
     z-index:2;
 }
@@ -3512,7 +3512,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 
 .taiowc-free-shipping-wrap.style-4 .taiowc-free-success{
     color:#7dff8c;
-    font-weight:700;
+    font-weight:600;
     text-shadow:
         0 0 10px rgba(125,255,140,.8),
         0 0 20px rgba(125,255,140,.5);
@@ -3676,7 +3676,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 .taiowc-free-shipping-heading{
     text-align: center;
     font-size: 16px;
-    color: #111;
+    color: #334155;
     margin-bottom: 18px;
     font-weight: 500;
     line-height: 1.5;
@@ -3789,7 +3789,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 
     font-size:14px;
 
-    font-weight:600;
+    font-weight:500;
 }
 
 /* Success */
@@ -3797,7 +3797,7 @@ background: linear-gradient(135deg, #020617, #444444ad);
 .taiowc-free-success{
     color:#6c63ff;
 
-    font-weight:700;
+    font-weight:600;
 }
 
 .taiowc-free-shipping-wrap.style-5  .taiowc-free-success-wrap{
@@ -3816,13 +3816,13 @@ background: linear-gradient(135deg, #020617, #444444ad);
         .taiowc-ms-icon-wrap{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #e0e0e0;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;transition:border-color .3s,background .3s}
         .taiowc-milestones-marker.unlocked .taiowc-ms-icon-wrap{border-color:#27ae60;background:#eafaf1}
         .taiowc-ms-icon-inner{display:flex;align-items:center;justify-content:center}
-        .taiowc-ms-discount{font-weight:700;color:#555;font-size:11px}
+        .taiowc-ms-discount{font-weight:600;color:#555;font-size:11px}
         .taiowc-milestones-label-row{position:absolute;bottom:0;left:0;right:0;pointer-events:none}
         .taiowc-milestones-label-item{position:absolute;transform:translateX(-50%);text-align:center;font-size:10px;color:#888;line-height:1.3;white-space:nowrap}
         .taiowc-milestones-marker.unlocked + .taiowc-milestones-label-item{color:#27ae60}
         .taiowc-milestone-discount-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px dashed #e8e8e8;margin-top:4px}
         .taiowc-milestone-discount-label{color:#27ae60;font-size:13px;font-weight:500}
-        .taiowc-milestone-discount-value{color:#27ae60;font-weight:600;font-size:13px}
+        .taiowc-milestone-discount-value{color:#27ae60;font-weight:500;font-size:13px}
 
 .taiowc-milestones-fill{
     width: 51%!important;
@@ -3858,8 +3858,8 @@ background: linear-gradient(135deg, #020617, #444444ad);
     margin-right: 18px;
 }
 .taiowc-milestones-label-item span{
-    font-weight: 900;
-    color: #111;
+    font-weight: 600;
+    color: #334155;
 }
 .taiowc-milestones-label-item span.amount:before{
     content: "$";
@@ -3989,4 +3989,42 @@ background: linear-gradient(135deg, #020617, #444444ad);
 .preview-taiowc-shipping_bar_set .cart-panel-preview .cart-items{
     max-height: initial;
     overflow: initial;
+}
+
+/* ==========================================================================
+   WordPress 7.x compatibility: core forms.css now gives every text/number
+   input and select `min-height: 40px` and `padding: 0 12px`, which overrides
+   this dashboard's own control sizes (color swatches became 28x40, number
+   fields 40px tall).
+   ========================================================================== */
+.taiowc-setting-tab input[type=text],
+.taiowc-setting-tab input[type=number] {
+    min-height: 0;
+}
+.taiowc-setting-tab input.color_picker,
+.taiowc-settings-field-content input[type=text].color_picker {
+    min-height: 0;
+    padding: 0;
+    height: 1.75rem;
+    width: 1.75rem;
+}
+.taiowc-setting-tab input[type=number].small-text {
+    min-height: 0;
+    height: auto;
+}
+
+/* Save button hover: match the Cart Analytics indigo (base rule uses !important). */
+.taiowc-setting-form #submit.button-primary:hover:not(:disabled),
+.wp-core-ui .th-save-btn .button-primary:hover:not(:disabled) {
+    background: #4338ca !important;
+}
+
+/* Help tab links: use the Cart Analytics indigo instead of WP's admin blue. */
+#taiowc .th-help-wrap a.link_,
+#taiowc .th-help-wrap a.is-link {
+    color: var(--taiowc-highlight-color);
+}
+#taiowc .th-help-wrap a.link_:hover,
+#taiowc .th-help-wrap a.is-link:hover {
+    color: #4338ca;
 }

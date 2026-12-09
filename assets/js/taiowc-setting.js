@@ -741,7 +741,7 @@ $form.removeClass(function (i, cls) {
                 // 🔥 FORCE EVENT (THIS IS THE FIX)
                 inputElement.trigger('keyup');
 
-                $("#submit").removeAttr("disabled");
+                $('#submit').prop('disabled', false);
               })
 
                 .on("init", (instance) => {
@@ -782,7 +782,7 @@ $form.removeClass(function (i, cls) {
                     // Finally, open the modal
                     file_frame.open();
 
-                    $('#submit').removeAttr("disabled");
+                    $('#submit').prop('disabled', false);
 
           });
         },
@@ -790,7 +790,7 @@ $form.removeClass(function (i, cls) {
 
         $(document).on('keyup change paste', '.taiowc-setting-form input, .taiowc-setting-form select, .taiowc-setting-form textarea', function () {
         
-              $('#submit').removeAttr("disabled");
+              $('#submit').prop('disabled', false);
               
         }); 
 
@@ -813,7 +813,7 @@ $form.removeClass(function (i, cls) {
            
             $('#submit').removeClass('loader');
 
-            $('#submit').attr("disabled","disabled");
+            $('#submit').prop('disabled', true);
 
           }
 
@@ -1280,7 +1280,7 @@ $(document).on('click', '.taiowc-remove-image', function (e) {
     toggleSettings();  // Ensure default state is set when page loads
 });
 
-$('#taiowc_mobile_cart input,#taiowc_mobile_cart select').attr("disabled", true);
+$('#taiowc_mobile_cart input,#taiowc_mobile_cart select').prop('disabled', true);
 // $('#taiowc-not_showing_page-field,#taiowc_carttaiowc_cart-section-1 input,#taiowc-choose_prdct_like-field,#taiowc_carttaiowc_cart-section-2 input,#taiowc_carttaiowc_cart-section-3 input,#taiowc_carttaiowc_cart-section-4 input').attr("disabled", true);
 
 

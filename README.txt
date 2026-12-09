@@ -3,8 +3,8 @@ Contributors: ThemeHunk,satyendra61
 Author URI: : https://www.themehunk.com/
 Tags: Cart for WooCommerce, floating cart, ajax cart, side cart, shipping Bar
 Requires at least: 5.5
-Tested up to: 7.1
-Stable tag: 2.3.8
+Tested up to: 7.2
+Stable tag: 2.3.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
@@ -166,6 +166,16 @@ Yes, You can translate our plugin to desired language.
 == Screenshots ==
 
 == Changelog ==
+
+= 2026-12-09 - version 2.3.9 =
+* Compatibility: Cart block updated to Block API v3 for the iframed block editor.
+* Compatibility: Replaced deprecated editor device-preview selectors with core/editor APIs.
+* Fix: PHP "Undefined variable" warnings in the cart block when only tablet/mobile sizes were set.
+* Fix: Cart block icon picker styling in the editor (blue borders, overflowing icons, filled selected icon).
+* Fix: Side cart CSS no longer affects theme star ratings, PayPal buttons and WooCommerce cart/checkout pages.
+* Fix: Script versions, footer loading and asset URLs corrected.
+* Update: Settings dashboard uses lighter font weights, softer text colours and a unified indigo colour scheme.
+* Update: Help tab text and share link corrected.
 
 = 2026-10-21 - version 2.3.8 =
 * New: Single Product ajax add to cart added and page refresh stopped.

@@ -574,7 +574,47 @@ input[type=number].th-sizing-control-item-input:focus::-webkit-inner-spin-button
 
 .th-sortable-control-area .th-component-group-label {
   display: block;
-}/*# sourceMappingURL=component-editor.css.map */
+}/* WordPress 7.x: Button now shows its secondary/primary state with border-color
+   (admin accent blue) instead of an inset box-shadow, so clear it here. */
+.th-toggle-group-control .th-toggle-option .components-button,
+.th-toggle-group-control .th-toggle-option .components-button:hover,
+.th-toggle-group-control .th-toggle-option .components-button:focus {
+    border-color: transparent !important;
+}
+
+/* Cart icon picker: size the buttons to the icons. `.th-icon { line-height: 0 }`
+   collapsed the button to ~30px, so the 35px glyphs overflowed it. */
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button,
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button.is-secondary,
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button.is-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+    padding: 6px;
+    line-height: 1;
+    border-radius: 2px;
+}
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button .th-icon {
+    font-size: 30px;
+    line-height: 1;
+}
+/* Icon 1 is an outline (stroke) SVG: filling it turned it into a solid blob. */
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button svg,
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button.is-primary svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+}
+.th-component-group-label.th-cart-icon .th-toggle-option .components-button.is-primary {
+    color: #6c1bc3;
+    background-color: #8a1bff1f;
+    border-color: #6c1bc3 !important;
+}
+/*# sourceMappingURL=component-editor.css.map */
 
 .th-component-group-label.th-cart-icon {
   display: inline;

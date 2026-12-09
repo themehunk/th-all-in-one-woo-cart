@@ -173,25 +173,25 @@ if ( ! class_exists( 'Taiowc_Main' ) ):
 
         public function taiowc_scripts(){
 
-              wp_enqueue_style( 'taiowc-style', TAIOWC_PLUGIN_URI. '/assets/css/taiowc-style.css', array(), TAIOWC_VERSION );
+              wp_enqueue_style( 'taiowc-style', TAIOWC_PLUGIN_URI . 'assets/css/taiowc-style.css', array(), TAIOWC_VERSION );
 
-              wp_enqueue_style( 'taiowc-owl.carousel-style', TAIOWC_PLUGIN_URI. '/assets/css/owl.carousel.css', array(), TAIOWC_VERSION );
+              wp_enqueue_style( 'taiowc-owl.carousel-style', TAIOWC_PLUGIN_URI . 'assets/css/owl.carousel.css', array(), TAIOWC_VERSION );
 
-              wp_enqueue_style( 'th-icon-css', TAIOWC_PLUGIN_URI. '/th-icon/style.css', array(), TAIOWC_VERSION );
+              wp_enqueue_style( 'th-icon-css', TAIOWC_PLUGIN_URI . 'th-icon/style.css', array(), TAIOWC_VERSION );
               
               wp_enqueue_style('dashicons');
               
               wp_add_inline_style('taiowc-style', taiowc_style_pro());
 
-              wp_enqueue_script( 'taiowc-cart-script', TAIOWC_PLUGIN_URI. '/assets/js/taiowc-cart.js', array( 'jquery' ), TAIOWC_VERSION, true);
+              wp_enqueue_script( 'taiowc-cart-script', TAIOWC_PLUGIN_URI . 'assets/js/taiowc-cart.js', array( 'jquery' ), TAIOWC_VERSION, true);
 
-              wp_enqueue_script( 'taiowc-owl.carousel-script', TAIOWC_PLUGIN_URI. '/assets/js/owl.carousel.js', array( 'jquery' ),true);
+              wp_enqueue_script( 'taiowc-owl.carousel-script', TAIOWC_PLUGIN_URI . 'assets/js/owl.carousel.js', array( 'jquery' ), TAIOWC_VERSION, true );
                
               if(taiowc_main()->taiowc_get_option('taiowc-cart_open')=='fly-image-open'){
 
-               wp_enqueue_script( 'taiowc-fly-cart-script', TAIOWC_PLUGIN_URI. '/assets/js/taiowc-flycart.js', array( 'jquery' ),true);
-
-               wp_enqueue_script('taiowc-jquery-ui', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js');
+               // Use the jQuery UI effects bundled with WordPress (easing + shake) instead of a
+               // remote CDN copy, which conflicted with core's jQuery UI and is not allowed on WP.org.
+               wp_enqueue_script( 'taiowc-fly-cart-script', TAIOWC_PLUGIN_URI . 'assets/js/taiowc-flycart.js', array( 'jquery', 'jquery-effects-core', 'jquery-effects-shake' ), TAIOWC_VERSION, true );
 
               }
                 

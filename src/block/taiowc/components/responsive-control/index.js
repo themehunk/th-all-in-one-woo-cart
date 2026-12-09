@@ -27,13 +27,17 @@ const ResponsiveControl = ({ label, className, children }) => {
 
     // Get current device view
     const getView = useSelect((select) => {
-        const siteEditorDeviceType = select('core/edit-site')?.getPreviewDeviceType?.();
-        const blockEditorDeviceType = select('core/edit-post')?.__experimentalGetPreviewDeviceType?.();
-        return siteEditorDeviceType || blockEditorDeviceType || 'Desktop'; // Default to 'Desktop'
+        // 'core/editor' is the source of truth for post + site editor since WP 6.5;
+        // the edit-post/edit-site selectors are deprecated fallbacks for older versions.
+        return (
+            select('core/editor')?.getDeviceType?.() ||
+            select('core/edit-site')?.getPreviewDeviceType?.() ||
+            'Desktop'
+        );
     }, []);
 
     // Update the current device view
-    const { __experimentalSetPreviewDeviceType: setBlockEditorDeviceType } = useDispatch('core/edit-post') || {};
+    const { setDeviceType: setBlockEditorDeviceType } = useDispatch('core/editor') || {};
     const { setPreviewDeviceType: setSiteEditorDeviceType } = useDispatch('core/edit-site') || {};
     const setView = (deviceType) => {
         if (setBlockEditorDeviceType) {
