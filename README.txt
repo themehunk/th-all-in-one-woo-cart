@@ -4,7 +4,7 @@ Author URI: : https://www.themehunk.com/
 Tags: Cart for WooCommerce, floating cart, ajax cart, side cart, shipping Bar
 Requires at least: 5.5
 Tested up to: 7.2
-Stable tag: 2.3.9
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
@@ -166,6 +166,13 @@ Yes, You can translate our plugin to desired language.
 == Screenshots ==
 
 == Changelog ==
+
+= 2026-12-10 - version 2.4.0 =
+* Security: Fixed unauthenticated cart quantity manipulation. The side cart quantity update now accepts whole numbers only, uses wc_stock_amount() and runs WooCommerce cart validation, which blocks fractional quantities (e.g. 0.01) that lowered the order total.
+* Security: Fractional quantities already stored in cart sessions are normalised to whole numbers.
+* Fix: Side cart quantity update now respects stock, min/max purchase quantity and sold-individually rules.
+* Fix: Milestone free gift quantity can no longer be changed from the side cart.
+* Fix: Side cart add to cart now runs WooCommerce add to cart validation.
 
 = 2026-12-09 - version 2.3.9 =
 * Compatibility: Cart block updated to Block API v3 for the iframed block editor.

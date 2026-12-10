@@ -82,6 +82,9 @@ if ( ! class_exists( 'Taiowc_Main' ) ):
 
                 add_action( 'wc_ajax_taiowc_update_item_quantity', array( $this,'taiowc_update_item_quantity'));
 
+                // Normalise fractional quantities stored in existing sessions (classic checkout trusts them).
+                add_filter( 'woocommerce_get_cart_item_from_session', array( $this, 'taiowc_normalize_session_quantity' ), 5, 2 );
+
                 add_action( 'wc_ajax_taiowc_add_item_cart', array( $this,'taiowc_add_item_cart'));
 
                 add_action( 'wc_ajax_taiowc_undo_item', array( $this,'taiowc_undo_item'));
@@ -929,6 +932,24 @@ if ( ! class_exists( 'Taiowc_Main' ) ):
         wp_send_json( $nonces );
     }
 
+    /**
+     * Force whole-number cart quantities when a cart is restored from session.
+     * A quantity that rounds down to 0 is set to 1 so the item is charged full price.
+     */
+    public function taiowc_normalize_session_quantity( $session_data, $values ) {
+
+        if ( isset( $session_data['quantity'] ) && is_numeric( $session_data['quantity'] ) ) {
+
+            $qty = (float) $session_data['quantity'];
+
+            if ( $qty > 0 && floor( $qty ) != $qty ) {
+                $session_data['quantity'] = max( 1, wc_stock_amount( floor( $qty ) ) );
+            }
+        }
+
+        return $session_data;
+    }
+
     //add item cart
 
         public function taiowc_add_item_cart(){
@@ -940,8 +961,11 @@ if ( ! class_exists( 'Taiowc_Main' ) ):
         $new_qty = isset( $_POST['new_qty'] ) ? (int)( wp_unslash($_POST['new_qty'] )) : 0;
         
 
-            // ✅ Add to cart with quantity
-            $added = WC()->cart->add_to_cart( $product_id);
+            $added = false;
+
+            if ( $product_id && apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1 ) ) {
+                $added = WC()->cart->add_to_cart( $product_id );
+            }
 
          if( $added ){
 
@@ -965,15 +989,46 @@ if ( ! class_exists( 'Taiowc_Main' ) ):
 
     $cart_key   = isset($_POST['cart_key']) ? sanitize_key(wp_unslash($_POST['cart_key'])) : '';
 
-        $new_qty = isset( $_POST['new_qty'] ) ? floatval( wp_unslash($_POST['new_qty'] )) : 0;
+        $raw_qty = isset( $_POST['new_qty'] ) ? wc_clean( wp_unslash( $_POST['new_qty'] ) ) : '';
 
-        if( !is_numeric( $new_qty ) || $new_qty < 0 || !$cart_key ){
+        // Quantity must be a whole, non-negative number (blocks fractional qty price manipulation).
+        if ( ! $cart_key || ! is_numeric( $raw_qty ) || (float) $raw_qty < 0 || floor( (float) $raw_qty ) != (float) $raw_qty ) {
 
-        $this->taiowc_set_notice( esc_html__( 'Something went wrong', 'th-all-in-one-woo-cart' ) );
+            $this->taiowc_set_notice( esc_html__( 'Something went wrong', 'th-all-in-one-woo-cart' ), 'error' );
 
+            WC_AJAX::get_refreshed_fragments();
+
+            die();
         }
-        
-        $validated = apply_filters( 'taiowc_update_quantity', true, $cart_key, $new_qty );
+
+        $new_qty   = wc_stock_amount( $raw_qty );
+        $cart_item = WC()->cart->get_cart_item( $cart_key );
+        $validated = ! empty( $cart_item );
+
+        if ( $validated && $new_qty > 0 ) {
+
+            $_product = $cart_item['data'];
+
+            // Free gift items added by milestone rewards cannot have their quantity changed.
+            if ( ! empty( $cart_item['taiowc_free_gift_ms'] ) ) {
+                $validated = false;
+            } elseif ( $_product->is_sold_individually() && $new_qty > 1 ) {
+                $validated = false;
+            } elseif ( $_product->get_max_purchase_quantity() > 0 && $new_qty > $_product->get_max_purchase_quantity() ) {
+                $validated = false;
+            } elseif ( $new_qty < $_product->get_min_purchase_quantity() ) {
+                $validated = false;
+            } else {
+                // Same validation WooCommerce runs on the cart page update.
+                $validated = apply_filters( 'woocommerce_update_cart_validation', true, $cart_key, $cart_item, $new_qty );
+            }
+
+            if ( ! $validated ) {
+                $this->taiowc_set_notice( esc_html__( 'Invalid quantity', 'th-all-in-one-woo-cart' ), 'error' );
+            }
+        }
+
+        $validated = apply_filters( 'taiowc_update_quantity', $validated, $cart_key, $new_qty );
 
         if( $validated && !empty( WC()->cart->get_cart_item( $cart_key ) ) ){
 
